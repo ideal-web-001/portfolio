@@ -1,0 +1,81 @@
+/* Gradient Text Brand */
+.text-gradient {
+  background: linear-gradient(45deg, #00c6ff, #0072ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Navbar animation */
+.nav-anim {
+  position: relative;
+  transition: color 0.3s ease-in-out;
+}
+
+.nav-anim::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 3px;
+  left: 0;
+  bottom: -5px;
+  background: #00c6ff;
+  transition: width 0.3s ease-in-out;
+  border-radius: 2px;
+}
+
+.nav-anim:hover {
+  color: #00c6ff !important;
+}
+
+.nav-anim:hover::after {
+  width: 100%;
+}
+
+/* Smooth Navbar Shadow on Scroll */
+.navbar {
+  transition: all 0.4s ease-in-out;
+}
+
+.navbar.scrolled {
+  background-color: #121212 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* for the log  */
+/* Optional font (put this <link> once in index.html head)
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+*/
+
+.ak-logo { display: block; }
+
+.brand-text {
+  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  font-size: 1.15rem;
+  background: linear-gradient(45deg, #00c6ff, #0072ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Orbit animation */
+@keyframes ak-rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.ak-logo .orbit {
+  animation: ak-rotate 16s linear infinite;
+}
+
+/* Hover: gentle emphasis */
+.navbar-brand:hover .orbit {
+  animation-duration: 10s;
+}
+.navbar-brand:hover .brand-text {
+  filter: brightness(1.15);
+}
+
+/* Dark mode friendly (Bootstrap dark navbar) */
+.navbar-dark .navbar-brand .brand-text {
+  -webkit-text-fill-color: transparent;
+}

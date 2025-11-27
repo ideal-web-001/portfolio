@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adarsh | About Me</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0d6efd;
+            --primary-dark: #0a58ca;
+            --success: #00ff88;
+            --info: #00eeff;
+            --warning: #ffd700;
+            --danger: #ff2e63;
+            --dark: #0f0f1b;
+            --darker: #080811;
+            --light: #f8f9fa;
+            --gray: #8b8b9a;
+            --purple: #8a2be2;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .about-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(13, 110, 253, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(138, 43, 226, 0.1) 0%, transparent 40%),
+                linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            overflow: hidden;
+        }
+        
+        /* Particle Background */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+        
+        /* 3D Image Container */
+        .image-3d-container {
+            perspective: 1500px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .image-3d {
+            width: 100%;
+            max-width: 450px;
+            height: 450px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+            margin: 0 auto;
+        }
+        
+        .image-3d:hover {
+            transform: rotateY(5deg) rotateX(5deg);
+        }
+        
+        .image-3d img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.7),
+                0 0 0 1px rgba(255, 255, 255, 0.05);
+            filter: brightness(1.05) contrast(1.1);
+            transition: all 0.5s ease;
+        }
+        
+        .image-3d::before, .image-3d::after {
+            content: '';
+            position: absolute;
+            border-radius: 20px;
+            transition: all 0.5s ease;
+        }
+        
+        .image-3d::before {
+            top: 15px;
+            left: 15px;
+            right: -15px;
+            bottom: -15px;
+            background: linear-gradient(45deg, var(--primary), var(--purple));
+            opacity: 0.3;
+            z-index: -1;
+            transform: translateZ(-30px);
+        }
+        
+        .image-3d::after {
+            top: 30px;
+            left: 30px;
+            right: -30px;
+            bottom: -30px;
+            background: linear-gradient(45deg, var(--info), var(--success));
+            opacity: 0.15;
+            z-index: -2;
+            transform: translateZ(-60px);
+        }
+        
+        .image-3d:hover::before {
+            transform: translateZ(-40px) rotateY(5deg) rotateX(5deg);
+        }
+        
+        .image-3d:hover::after {
+            transform: translateZ(-70px) rotateY(5deg) rotateX(5deg);
+        }
+        
+        /* Holographic Card */
+        .holographic-card {
+            background: rgba(20, 20, 35, 0.7);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+        
+        .holographic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.4), 
+                transparent);
+        }
+        
+        .holographic-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, 
+                rgba(13, 110, 253, 0.05) 0%, 
+                rgba(138, 43, 226, 0.05) 50%, 
+                rgba(0, 238, 255, 0.05) 100%);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .holographic-card:hover {
+            transform: translateY(-10px) rotateX(2deg);
+            box-shadow: 
+                0 35px 60px -12px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+        
+        .holographic-card:hover::after {
+            opacity: 1;
+        }
+        
+        .holographic-card .card-border {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 25px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--primary), var(--info), var(--purple));
+            -webkit-mask: 
+                linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0);
+            mask: 
+                linear-gradient(#fff 0 0) content-box, 
+                linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .holographic-card:hover .card-border {
+            opacity: 1;
+        }
+        
+        /* Animated Title */
+        .animated-title {
+            position: relative;
+            display: inline-block;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--info), var(--primary), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradientShift 5s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .animated-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--info));
+            border-radius: 2px;
+            animation: linePulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes linePulse {
+            0%, 100% { transform: scaleX(1); opacity: 1; }
+            50% { transform: scaleX(1.2); opacity: 0.8; }
+        }
+        
+        /* Interactive Skill Orbs */
+        .skill-orbs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .skill-orb {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            box-shadow: 
+                0 10px 20px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+        
+        .skill-orb::before {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .skill-orb:hover {
+            transform: translateY(-10px) scale(1.1) rotateY(10deg);
+        }
+        
+        .skill-orb:hover::before {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+        }
+        
+        .skill-orb:nth-child(1) { background: linear-gradient(135deg, #e34f26, #f06529); }
+        .skill-orb:nth-child(2) { background: linear-gradient(135deg, #264de4, #2965f1); }
+        .skill-orb:nth-child(3) { background: linear-gradient(135deg, #f7df1e, #d4b830); }
+        .skill-orb:nth-child(4) { background: linear-gradient(135deg, #3178c6, #235a97); }
+        .skill-orb:nth-child(5) { background: linear-gradient(135deg, #dd0031, #c3002f); }
+        .skill-orb:nth-child(6) { background: linear-gradient(135deg, #61dafb, #4fa8c7); }
+        .skill-orb:nth-child(7) { background: linear-gradient(135deg, #7952b3, #5e3d9c); }
+        .skill-orb:nth-child(8) { background: linear-gradient(135deg, #08a508, #067506); }
+        
+        /* Animated Stats */
+        .animated-stats {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            flex: 1;
+            min-width: 120px;
+            position: relative;
+        }
+        
+        .stat-circle {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 
+                0 5px 15px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+        
+        .stat-circle::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--primary), var(--info), var(--purple), var(--primary));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .stat-item:hover .stat-circle::before {
+            opacity: 1;
+            animation: rotate 3s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--info), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+        
+        /* Advanced Buttons */
+        .btn-advanced {
+            position: relative;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border: none;
+            color: white;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            box-shadow: 0 10px 20px rgba(13, 110, 253, 0.3);
+            z-index: 1;
+        }
+        
+        .btn-advanced::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--info), var(--primary));
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: -1;
+            border-radius: 50px;
+        }
+        
+        .btn-advanced:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(13, 110, 253, 0.4);
+        }
+        
+        .btn-advanced:hover::before {
+            opacity: 1;
+        }
+        
+        .btn-advanced-outline {
+            position: relative;
+            background: transparent;
+            border: 2px solid var(--info);
+            color: var(--info);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            z-index: 1;
+        }
+        
+        .btn-advanced-outline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--info);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s ease;
+            z-index: -1;
+            border-radius: 50px;
+        }
+        
+        .btn-advanced-outline:hover {
+            color: var(--dark);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(13, 202, 240, 0.3);
+        }
+        
+        .btn-advanced-outline:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        
+        /* Floating Elements */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .floating-element:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        
+        .floating-element:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            bottom: 15%;
+            right: 10%;
+            animation-delay: -5s;
+        }
+        
+        .floating-element:nth-child(3) {
+            width: 70px;
+            height: 70px;
+            top: 40%;
+            right: 20%;
+            animation-delay: -10s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            33% { transform: translateY(-30px) rotate(120deg) scale(1.1); }
+            66% { transform: translateY(15px) rotate(240deg) scale(0.9); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .image-3d {
+                max-width: 400px;
+                height: 400px;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .image-3d {
+                max-width: 350px;
+                height: 350px;
+            }
+            
+            .animated-stats {
+                justify-content: center;
+            }
+            
+            .stat-item {
+                min-width: 100px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .image-3d {
+                max-width: 300px;
+                height: 300px;
+            }
+            
+            .skill-orb {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .stat-circle {
+                width: 70px;
+                height: 70px;
+            }
+            
+            .stat-number {
+                font-size: 1.5rem;
+            }
+            
+            .btn-advanced, .btn-advanced-outline {
+                padding: 12px 25px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .image-3d {
+                max-width: 250px;
+                height: 250px;
+            }
+            
+            .skill-orbs {
+                justify-content: center;
+                gap: 10px;
+            }
+            
+            .skill-orb {
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+            
+            .animated-stats {
+                gap: 15px;
+            }
+            
+            .stat-item {
+                min-width: 80px;
+            }
+            
+            .stat-circle {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .stat-number {
+                font-size: 1.3rem;
+            }
+            
+            .btn-advanced, .btn-advanced-outline {
+                display: block;
+                width: 100%;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section id="about" class="about-section py-5">
+        <!-- Particle Background -->
+        <div id="particles-js"></div>
+        
+        <!-- Floating Elements -->
+        <div class="floating-elements">
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+        </div>
+        
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <!-- Left Side: 3D Image -->
+                <div class="col-lg-5 text-center">
+                    <div class="image-3d-container">
+                        <div class="image-3d">
+                            <img 
+                                src="imageMain.png" 
+                                alt="Adarsh - Angular Developer"
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Holographic Card -->
+                <div class="col-lg-7">
+                    <div class="holographic-card p-4 p-md-5">
+                        <div class="card-border"></div>
+                        
+                        <h2 class="fw-bold mb-4 animated-title">About Me</h2>
+
+                        <p class="lead text-light mb-4">
+                            I'm a passionate 
+                            <span class="text-gradient fw-semibold">Web & Angular Developer</span> 
+                            who crafts 
+                            <span class="text-success fw-semibold">immersive</span>, 
+                            <span class="text-warning fw-semibold">cutting-edge</span>, and 
+                            <span class="text-info fw-semibold">high-performance</span> digital experiences.
+                        </p>
+
+                        <p class="text-secondary mb-4">
+                            With expertise in modern web technologies, I transform complex ideas into 
+                            intuitive user interfaces using Angular, TypeScript, and advanced frontend 
+                            architectures. My focus extends beyond code to creating seamless user 
+                            experiences with attention to performance, accessibility, and visual design.
+                        </p>
+
+                        <!-- Interactive Skill Orbs -->
+                        <div class="skill-orbs">
+                            <div class="skill-orb" data-tooltip="HTML5">
+                                <i class="fab fa-html5"></i>
+                            </div>
+                            <div class="skill-orb" data-tooltip="CSS3">
+                                <i class="fab fa-css3-alt"></i>
+                            </div>
+                            <div class="skill-orb" data-tooltip="JavaScript">
+                                <i class="fab fa-js"></i>
+                            </div>
+                            <div class="skill-orb" data-tooltip="TypeScript">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div class="skill-orb" data-tooltip="Angular">
+                                <i class="fab fa-angular"></i>
+                            </div>
+                            <div class="skill-orb" data-tooltip="React">
+                                <i class="fab fa-react"></i>
+                            </div>
+                            <div class="skill-orb" data-tooltip="Bootstrap">
+                                <i class="fab fa-bootstrap"></i>
+                            </div>
+                            <div class="skill-orb" data-tooltip="Node.js">
+                                <i class="fab fa-node-js"></i>
+                            </div>
+                        </div>
+
+                        <!-- Animated Stats -->
+                        <div class="animated-stats">
+                            <div class="stat-item">
+                                <div class="stat-circle">
+                                    <div class="stat-number" data-count="75">0</div>
+                                </div>
+                                <div class="stat-label">Projects</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-circle">
+                                    <div class="stat-number" data-count="5">0</div>
+                                </div>
+                                <div class="stat-label">Years Exp</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-circle">
+                                    <div class="stat-number" data-count="50">0</div>
+                                </div>
+                                <div class="stat-label">Clients</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-circle">
+                                    <div class="stat-number" data-count="12">0</div>
+                                </div>
+                                <div class="stat-label">Awards</div>
+                            </div>
+                        </div>
+
+                        <!-- Advanced Buttons -->
+                        <div class="mt-4">
+                            <a href="#projects" class="btn btn-advanced me-3 mb-3">
+                                <i class="fas fa-briefcase me-2"></i> View My Work
+                            </a>
+                            <a href="#contact" class="btn btn-advanced-outline mb-3">
+                                <i class="fas fa-envelope me-2"></i> Contact Me
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Particle.js Library -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Initialize Particles.js
+        document.addEventListener('DOMContentLoaded', function() {
+            particlesJS('particles-js', {
+                particles: {
+                    number: { value: 80, density: { enable: true, value_area: 800 } },
+                    color: { value: "#0dcaf0" },
+                    shape: { type: "circle" },
+                    opacity: { value: 0.5, random: true },
+                    size: { value: 3, random: true },
+                    line_linked: {
+                        enable: true,
+                        distance: 150,
+                        color: "#0d6efd",
+                        opacity: 0.2,
+                        width: 1
+                    },
+                    move: {
+                        enable: true,
+                        speed: 2,
+                        direction: "none",
+                        random: true,
+                        out_mode: "out",
+                        bounce: false
+                    }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: {
+                        onhover: { enable: true, mode: "repulse" },
+                        onclick: { enable: true, mode: "push" },
+                        resize: true
+                    }
+                },
+                retina_detect: true
+            });
+            
+            // Animated counters
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 200;
+            
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-count');
+                    const count = +counter.innerText;
+                    
+                    const inc = target / speed;
+                    
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 10);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                
+                const counterObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            updateCount();
+                            counterObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.5 });
+                
+                counterObserver.observe(counter);
+            });
+            
+            // 3D tilt effect for image
+            const image3d = document.querySelector('.image-3d');
+            if (image3d) {
+                document.addEventListener('mousemove', (e) => {
+                    const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+                    const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+                    image3d.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+                });
+                
+                // Reset when mouse leaves
+                document.addEventListener('mouseleave', () => {
+                    image3d.style.transform = 'rotateY(0deg) rotateX(0deg)';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
